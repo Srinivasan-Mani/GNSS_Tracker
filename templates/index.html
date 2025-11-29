@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNSS Satellite Tracker | Python Backend</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/satellite.js@4.0.0/dist/satellite.min.js"></script>
+</head>
+<body>
+  
+  <nav class="top-nav">
+    <div class="nav-left">
+      <h1 class="logo">🛰️ GNSS Tracker <span class="python-badge">Python</span></h1>
+      <div class="sat-counter">
+        <span class="counter-label">Satellites:</span>
+        <span id="sat-count" class="counter-value">0</span>
+      </div>
+    </div>
+    
+    <div class="nav-center">
+      <div class="utc-clock">
+        <span class="clock-label">UTC</span>
+        <span id="utc-time">--:--:--</span>
+        <span id="utc-date">---- -- --</span>
+      </div>
+    </div>
+    
+    <div class="nav-right">
+      <button class="icon-btn" id="playPauseBtn" title="Play/Pause">
+        <span id="playIcon">⏸</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="time-controls">
+    <div class="control-group">
+      <label class="control-label">Time Travel</label>
+      <input type="datetime-local" id="timeInput" class="time-input" />
+      <button class="control-btn" id="resetTimeBtn" title="Reset to Now">⟳</button>
+    </div>
+    
+    <div class="control-group">
+      <label class="control-label">Speed</label>
+      <div class="speed-controls">
+        <button class="speed-btn active" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="10">10x</button>
+        <button class="speed-btn" data-speed="100">100x</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <span id="status-text">Connecting to Python backend...</span>
+  </div>
+
+  <canvas id="globeCanvas"></canvas>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
